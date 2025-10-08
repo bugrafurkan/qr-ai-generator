@@ -5,12 +5,16 @@ import { colors } from '../constants/colors';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import ThemeGrid from '../components/ThemeGrid';
+import CustomThemeInput from '../components/CustomThemeInput';
 
 export default function HomeScreen() {
   const [url, setUrl] = useState('');
   const [selectedTheme, setSelectedTheme] = useState(null);
+  const [customPrompt, setCustomPrompt] = useState('');
   
-  // selectedTheme: null veya tema ID'si (1-12)
+  // State'leri burada tutuyoruz çünkü:
+  // - Birden fazla component kullanacak
+  // - İleride Generate butonunda hepsine ihtiyacımız olacak
   
   return (
     <ScrollView style={styles.container}>
@@ -19,6 +23,10 @@ export default function HomeScreen() {
       <ThemeGrid 
         selectedTheme={selectedTheme} 
         onSelectTheme={setSelectedTheme} 
+      />
+      <CustomThemeInput 
+        customPrompt={customPrompt} 
+        setCustomPrompt={setCustomPrompt} 
       />
     </ScrollView>
   );
