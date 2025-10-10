@@ -1,0 +1,11 @@
+accelerate>=0.24.0
+controlnet-aux>=0.0.6
+diffusers==0.25.0
+fastapi>=0.104.0
+huggingface_hub>=0.19.0
+Pillow>=10.0.0
+safetensors>=0.4.0
+torch>=2.1.0
+transformers>=4.35.0
+uvicorn[standard]>=0.23.0
+torchvision>=0.16.0
