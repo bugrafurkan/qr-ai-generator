@@ -75,6 +75,7 @@ Ardından Expo uygulamasını yeniden başlatın. `EXPO_PUBLIC_LOCAL_CONTROLNET_
 
 ## Sorun Giderme
 
+- **Hugging Face Inference API 404 hatası alıyorum:** Model deposuna erişmek için Hugging Face hesabınızla kullanım koşullarını kabul ettiğinizden emin olun. Expo tarafında `EXPO_PUBLIC_HF_MODEL_ID` değerini erişim izniniz olan bir depoyla güncelleyebilir veya yerel sunucuyu kullanmak için `EXPO_PUBLIC_LOCAL_CONTROLNET_URL` tanımlayabilirsiniz.
 - **Model yüklenirken bellek hatası alıyorum:** Modeli CPU'da çalıştırıyorsanız `torch_dtype=torch.float32` kullanılır; GPU tarafında belleğiniz yetmiyorsa `pipe.enable_model_cpu_offload()` fonksiyonunu aktif tutun ve daha düşük çözünürlük/step değerleri deneyin.
 - **Yanıtta `image_base64` alanı yok:** Yerel sunucunun `image_base64` alanını döndürdüğünden emin olun. Örnek server script'i bu alanı otomatik üretir.
 - **İlk istek çok uzun sürüyor:** Modeller ilk çağrıda indirildiği için bekleme süresi uzayabilir. İndirme tamamlandıktan sonra sonraki istekler daha hızlı yanıt verir.

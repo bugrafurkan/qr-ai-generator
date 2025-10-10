@@ -5,7 +5,9 @@ const HF_API_KEY = process.env.EXPO_PUBLIC_HF_API_KEY;
 const LOCAL_CONTROLNET_URL = process.env.EXPO_PUBLIC_LOCAL_CONTROLNET_URL;
 
 // Hugging Face Inference API endpoint
-const INFERENCE_API_URL = 'https://api-inference.huggingface.co/models/monster-labs/control_v1p_sd15_qrcode_monster';
+const HF_MODEL_ID = process.env.EXPO_PUBLIC_HF_MODEL_ID ||
+  'monster-labs/control_v1p_sd15_qrcode_monster';
+const INFERENCE_API_URL = `https://api-inference.huggingface.co/models/${HF_MODEL_ID}`;
 
 console.log('🔑 API Key kontrol:', HF_API_KEY ? `VAR (${HF_API_KEY.substring(0, 10)}...)` : 'YOK');
 
@@ -66,7 +68,11 @@ export const generateAIQR = async (qrImageBase64, prompt, options = {}) => {
 
     // API payload (Colab notebook'tan)
     const payload = {
-      inputs: prompt,
+      inputs: {
+        prompt,
+        // Hugging Face Inference API data URL formatını bekler
+        image: `data:image/png;base64,${base64Data}`,
+      },
       parameters: {
         num_inference_steps: options.steps || 40,
         guidance_scale: options.guidance || 7.5,
@@ -74,8 +80,9 @@ export const generateAIQR = async (qrImageBase64, prompt, options = {}) => {
         negative_prompt: options.negative_prompt ||
           'ugly, disfigured, low quality, blurry, nsfw',
       },
-      // QR image'ı condition image olarak gönder
-      image: base64Data,
+      options: {
+        wait_for_model: true,
+      },
     };
 
     console.log('📤 Request gönderiliyor...');
@@ -119,7 +126,7 @@ export const generateAIQR = async (qrImageBase64, prompt, options = {}) => {
       } else if (error.response.status === 401 || error.response.status === 403) {
         throw new Error('🔑 API key sorunu. Token izinlerini kontrol edin (Write + Inference API).');
       } else if (error.response.status === 404) {
-        throw new Error('❌ Model bulunamadı. Model adı doğru mu?');
+        throw new Error('❌ Model bulunamadı veya erişilemiyor. Hugging Face deposuna erişim izniniz olduğundan emin olun ve `EXPO_PUBLIC_HF_MODEL_ID` değişkenini kontrol edin.');
       } else {
         throw new Error(`❌ API hatası (${error.response.status}). Console\'u kontrol edin.`);
       }
